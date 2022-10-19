@@ -4,11 +4,20 @@ import { getReservationTicketsModality, getReservationHostingModality } from '..
 import { HostingContainer } from './Styles';
 import { renderTicketsModality } from './TicketFunctions';
 import { renderHostingModality } from './HostingFunctions';
+import Resume from '../../../components/Dashboard/Payment/Resume';
 
 export default function Payment() {
   const [reservationTickets, setReservationTickets] = useState([]);
   const [reservationHostings, setReservationHostings] = useState([]);
   const [withHotel, setWithHotel] = useState(false);
+
+  let choiceTicket = [];
+  let choiceHosting = [];
+
+  if (reservationTickets.length > 0 && reservationHostings.length > 0) {
+    choiceTicket = reservationTickets.filter((item) => item.choice === true);
+    choiceHosting = reservationHostings.filter((item) => item.choice);
+  }
 
   useEffect(() => {
     async function fetchData() {
@@ -28,7 +37,6 @@ export default function Payment() {
       const choiceHosting = hostingsModality.map((hosting) => {
         return { ...hosting, choice: false };
       });
-      console.log(hostingsModality);
       setReservationHostings(choiceHosting);
     }
 
@@ -49,6 +57,7 @@ export default function Payment() {
           <span>Ótimo! Agora escolha sua modalidade de hospedagem</span>
           <div className="contentSection">{renderHostingModality(reservationHostings, setReservationHostings)}</div>
         </HostingContainer>
+        <Resume choiceTicket={choiceTicket} choiceHosting={choiceHosting} />
       </Container>
     </>
   );
