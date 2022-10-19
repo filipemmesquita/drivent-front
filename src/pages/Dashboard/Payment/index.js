@@ -10,6 +10,7 @@ export default function Payment() {
   const [reservationTickets, setReservationTickets] = useState([]);
   const [reservationHostings, setReservationHostings] = useState([]);
   const [withHotel, setWithHotel] = useState(false);
+  const [paymentArea, setPaymentArea] = useState(false);
 
   let choiceTicket = [];
   let choiceHosting = [];
@@ -47,17 +48,25 @@ export default function Payment() {
     <>
       <Container>
         <h1>Ingresso e pagamento</h1>
-        <div>
-          <span>Primeiro, escolha sua modalidade de ingresso</span>
-          <div className="contentSection">
-            {renderTicketsModality(reservationTickets, setReservationTickets, setWithHotel)}
-          </div>
-        </div>
-        <HostingContainer withHotel={withHotel}>
-          <span>Ótimo! Agora escolha sua modalidade de hospedagem</span>
-          <div className="contentSection">{renderHostingModality(reservationHostings, setReservationHostings)}</div>
-        </HostingContainer>
-        <Resume choiceTicket={choiceTicket} choiceHosting={choiceHosting} />
+
+        {paymentArea ? (
+          <></> // Código da area de pagamento deve vir aqui!
+        ) : (
+          <>
+            {' '}
+            <div>
+              <span>Primeiro, escolha sua modalidade de ingresso</span>
+              <div className="contentSection">
+                {renderTicketsModality(reservationTickets, setReservationTickets, setWithHotel)}
+              </div>
+            </div>
+            <HostingContainer withHotel={withHotel}>
+              <span>Ótimo! Agora escolha sua modalidade de hospedagem</span>
+              <div className="contentSection">{renderHostingModality(reservationHostings, setReservationHostings)}</div>
+            </HostingContainer>
+            <Resume choiceTicket={choiceTicket} choiceHosting={choiceHosting} setPaymentArea={setPaymentArea} />{' '}
+          </>
+        )}
       </Container>
     </>
   );

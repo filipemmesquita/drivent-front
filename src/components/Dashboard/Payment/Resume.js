@@ -1,7 +1,10 @@
 import styled from 'styled-components';
 
-export default function Resume({ choiceTicket, choiceHosting }) {
-  console.log(choiceTicket);
+export default function Resume({ choiceTicket, choiceHosting, setPaymentArea }) {
+  function paymentArea() {
+    setPaymentArea(true);
+  }
+
   if (choiceTicket.length > 0) {
     if (choiceTicket[0].modality === 'Online') {
       return (
@@ -9,7 +12,7 @@ export default function Resume({ choiceTicket, choiceHosting }) {
           <span>
             Fechado! O total ficou em <strong>R$ {choiceTicket[0].price}. </strong>Agora é só confirmar{' '}
           </span>
-          <Button>
+          <Button onClick={paymentArea}>
             <h6>RESERVAR INGRESSO</h6>
           </Button>
         </Container>
@@ -22,7 +25,7 @@ export default function Resume({ choiceTicket, choiceHosting }) {
               Fechado! O total ficou em <strong>R$ {choiceTicket[0].price + choiceHosting[0].price}. </strong>Agora é só
               confirmar{' '}
             </span>
-            <Button>
+            <Button onClick={paymentArea}>
               <h6>RESERVAR INGRESSO</h6>
             </Button>
           </Container>
