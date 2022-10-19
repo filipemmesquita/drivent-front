@@ -8,3 +8,12 @@ export async function getReservationTicketsModality() {
     alert('Não foi possível carregar as modalidades dos tickets.' );
   }
 }
+
+export async function getReservationHostingModality() {
+  try {
+    const { data } = await api.get('/reservation/hostings');
+    return data;
+  } catch (error) {
+    alert('Não foi possível carregar as modalidades dos hotéis.' );
+  }
+}
