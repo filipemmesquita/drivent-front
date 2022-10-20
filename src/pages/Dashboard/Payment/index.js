@@ -15,12 +15,14 @@ export default function Payment() {
   const [withHotel, setWithHotel] = useState(false);
   const [paymentArea, setPaymentArea] = useState(false);
   const { getEnrollment } = useEnrollment();
+  const [userRegistred, setUserRegistred] = useState(false);
 
   useEffect(async() => {
     try {
       await getEnrollment();
+      setUserRegistred(true);
     } catch (err) {
-      console.log(err);
+      
     }
   }, []);
 
@@ -55,6 +57,19 @@ export default function Payment() {
 
     fetchData();
   }, [withHotel]);
+
+  if(!userRegistred) {
+    return (
+      <Container>
+        <h1>Ingresso e pagamento</h1>
+        <WarnRegistration>
+          <span>Você precisa completar sua inscrição antes
+                de prosseguir pra escolha de ingresso
+          </span>
+        </WarnRegistration>
+      </Container>
+    );
+  }
 
   return (
     <>
@@ -103,4 +118,14 @@ const Container = styled.div`
     gap: 24px;
     margin-top: 20px;
   }
+`;
+
+const WarnRegistration = styled.div`
+  margin: 0 auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  max-width: 400px;
+  height: calc(100vh - 300px);
 `;
