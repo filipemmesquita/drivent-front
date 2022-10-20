@@ -2,8 +2,9 @@ import { useState } from 'react';
 import Cards from 'react-credit-cards';
 import 'react-credit-cards/es/styles-compiled.css';
 import styled from 'styled-components';
+import SummaryCard from '../../../components/Dashboard/Payment/SummaryCard';
 
-export default function PaymentArea() {
+export default function PaymentArea({ choiceTicket, choiceHosting }) {
   const [card, setCard] = useState (
     {
       cvc: '',
@@ -19,7 +20,8 @@ export default function PaymentArea() {
   // eslint-disable-next-line no-console
   console.log(card);
   return (
-    <>
+    <><span>Ingresso Escolhido</span>
+      <SummaryCard choiceTicket={choiceTicket} choiceHosting={choiceHosting} />
       <span>Pagamento</span>
       <PaymentCard>
         <div>

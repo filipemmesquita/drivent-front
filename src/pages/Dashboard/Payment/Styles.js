@@ -27,10 +27,35 @@ const ContentSection = styled.div`
     color: #898989;
   }
 `;
+const SummaryDisplay = styled.div`
+  width: 290px;
+  height: 145px;
+  border: 1px solid #cecece;
+  border-radius: 20px;
+  background-color: #FFEED2;
+  box-shadow: 2px 2px 2px 1px lightgray;
+  margin: 17px 0px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+
+  span {
+    font-size: 20px;
+    color: #8e8e8e;
+  }
+
+  .price {
+    font-size: 14px;
+    color: #898989;
+  }
+`;
 
 const HostingContainer = styled.div`
   display: ${(props) => (props.withHotel ? 'block' : 'none')};
   margin-top: 44px;
 `;
 
-export { ContentSection, HostingContainer };
+export { SummaryDisplay, ContentSection, HostingContainer };
