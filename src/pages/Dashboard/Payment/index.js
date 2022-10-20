@@ -22,7 +22,6 @@ export default function Payment() {
       await getEnrollment();
       setUserRegistred(true);
     } catch (err) {
-      
     }
   }, []);
 
