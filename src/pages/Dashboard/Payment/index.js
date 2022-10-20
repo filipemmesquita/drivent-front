@@ -1,3 +1,5 @@
+/* eslint-disable no-console */
+/* eslint-disable no-undef */
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { getReservationTicketsModality, getReservationHostingModality } from '../../../services/reservationAPI';
@@ -5,12 +7,22 @@ import { HostingContainer } from './Styles';
 import { renderTicketsModality } from './TicketFunctions';
 import { renderHostingModality } from './HostingFunctions';
 import Resume from '../../../components/Dashboard/Payment/Resume';
+import useEnrollment from '../../../hooks/api/useEnrollment';
 
 export default function Payment() {
   const [reservationTickets, setReservationTickets] = useState([]);
   const [reservationHostings, setReservationHostings] = useState([]);
   const [withHotel, setWithHotel] = useState(false);
   const [paymentArea, setPaymentArea] = useState(false);
+  const { getEnrollment } = useEnrollment();
+
+  useEffect(async() => {
+    try {
+      await getEnrollment();
+    } catch (err) {
+      console.log(err);
+    }
+  }, []);
 
   let choiceTicket = [];
   let choiceHosting = [];
