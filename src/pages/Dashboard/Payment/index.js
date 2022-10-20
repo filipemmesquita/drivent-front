@@ -99,7 +99,6 @@ export default function Payment() {
 
 const Container = styled.div`
   font-family: 'Roboto', 'sans-serif';
-  height: 100px;
 
   h1 {
     font-size: 34px;
