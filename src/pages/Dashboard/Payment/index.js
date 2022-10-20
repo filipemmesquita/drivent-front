@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable no-undef */
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { getReservationTicketsModality, getReservationHostingModality } from '../../../services/reservationAPI';
