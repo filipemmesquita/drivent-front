@@ -6,6 +6,7 @@ import { renderTicketsModality } from './TicketFunctions';
 import { renderHostingModality } from './HostingFunctions';
 import Resume from '../../../components/Dashboard/Payment/Resume';
 import useEnrollment from '../../../hooks/api/useEnrollment';
+import PaymentArea from './PaymentArea';
 
 export default function Payment() {
   const [reservationTickets, setReservationTickets] = useState([]);
@@ -74,7 +75,7 @@ export default function Payment() {
         <h1>Ingresso e pagamento</h1>
 
         {paymentArea ? (
-          <></> // Código da area de pagamento deve vir aqui!
+          <PaymentArea />
         ) : (
           <>
             {' '}
@@ -126,3 +127,4 @@ const WarnRegistration = styled.div`
   max-width: 400px;
   height: calc(100vh - 300px);
 `;
+
