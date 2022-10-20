@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable no-undef */
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { getReservationTicketsModality, getReservationHostingModality } from '../../../services/reservationAPI';
@@ -8,6 +6,7 @@ import { renderTicketsModality } from './TicketFunctions';
 import { renderHostingModality } from './HostingFunctions';
 import Resume from '../../../components/Dashboard/Payment/Resume';
 import useEnrollment from '../../../hooks/api/useEnrollment';
+import PaymentArea from './PaymentArea';
 
 export default function Payment() {
   const [reservationTickets, setReservationTickets] = useState([]);
@@ -22,7 +21,6 @@ export default function Payment() {
       await getEnrollment();
       setUserRegistred(true);
     } catch (err) {
-      
     }
   }, []);
 
@@ -77,7 +75,7 @@ export default function Payment() {
         <h1>Ingresso e pagamento</h1>
 
         {paymentArea ? (
-          <></> // Código da area de pagamento deve vir aqui!
+          <PaymentArea />
         ) : (
           <>
             {' '}
@@ -101,7 +99,6 @@ export default function Payment() {
 
 const Container = styled.div`
   font-family: 'Roboto', 'sans-serif';
-  height: 100px;
 
   h1 {
     font-size: 34px;
@@ -129,3 +126,4 @@ const WarnRegistration = styled.div`
   max-width: 400px;
   height: calc(100vh - 300px);
 `;
+
