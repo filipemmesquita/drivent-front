@@ -52,10 +52,33 @@ const SummaryDisplay = styled.div`
     color: #898989;
   }
 `;
+const ConfirmButton = styled.div`
+  width: 182px;
+  height: 37px;
+  margin-top: 14px;
+  background-color: #e0e0e0;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  :hover {
+    opacity: 0.7;
+  }
+
+  h6 {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    color: #000000;
+  }
+`;
 
 const HostingContainer = styled.div`
   display: ${(props) => (props.withHotel ? 'block' : 'none')};
   margin-top: 44px;
 `;
 
-export { SummaryDisplay, ContentSection, HostingContainer };
+export { SummaryDisplay, ContentSection, HostingContainer, ConfirmButton };

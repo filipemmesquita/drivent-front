@@ -3,6 +3,7 @@ import Cards from 'react-credit-cards';
 import 'react-credit-cards/es/styles-compiled.css';
 import styled from 'styled-components';
 import SummaryCard from '../../../components/Dashboard/Payment/SummaryCard';
+import { ConfirmButton } from './Styles';
 
 export default function PaymentArea({ choiceTicket, choiceHosting }) {
   const [card, setCard] = useState (
@@ -41,9 +42,17 @@ export default function PaymentArea({ choiceTicket, choiceHosting }) {
           />
         </Form>
       </PaymentCard>
+      <Container>
+        <ConfirmButton>
+          <h6>FINALIZAR PAGAMENTO</h6>
+        </ConfirmButton>
+      </Container>
     </>
   );
 }
+const Container = styled.div`
+  margin-top: 44px;
+`;
 const PaymentCard = styled.div`
   padding-top: 20px;
   width: 100%;
