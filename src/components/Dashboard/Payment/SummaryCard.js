@@ -1,5 +1,5 @@
-import styled from 'styled-components';
-import { ContentSection, SummaryDisplay } from '../../../pages/Dashboard/Payment/Styles';
+
+import { SummaryDisplay } from '../../../pages/Dashboard/Payment/Styles';
 
 export default function SummaryCard({ choiceTicket, choiceHosting }) {
   if (choiceTicket[0].modality === 'Online') {
