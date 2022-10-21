@@ -17,10 +17,7 @@ const ContentSection = styled.div`
   cursor: pointer;
   transition: all linear 0.3s;
 
-  span {
-    font-size: 20px;
-    color: #8e8e8e;
-  }
+ 
 
   .price {
     font-size: 14px;
