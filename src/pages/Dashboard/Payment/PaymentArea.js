@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Cards from 'react-credit-cards';
 import 'react-credit-cards/es/styles-compiled.css';
 import styled from 'styled-components';
+import * as cardUtils from '../../../utils/cardUtils.js';
 
 export default function PaymentArea() {
   const [card, setCard] = useState (
@@ -12,16 +13,25 @@ export default function PaymentArea() {
       number: '',
       focused: ''
     });
-        
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;          
-    setCard({ ...card, [name]: value });
+  const handleInputChange = ({ target }) => {
+    if (target.name === 'number') {
+      target.value = cardUtils.formatCreditCardNumber(target.value);
+    } else if (target.name === 'expiry') {
+      target.value = cardUtils.formatExpirationDate(target.value);
+    } else if (target.name === 'cvc') {
+      target.value = cardUtils.formatCVC(target.value);
+    } else if (target.name === 'name') {
+      target.value = cardUtils.formatName(target.value);
+    }
+
+    setCard({ ...card, [target.name]: target.value });
   };
   const handleInputFocus = ({ target }) => {
     setCard({
       ...card, focused: target.name
     });
   };
+
   return (
     <>
       <span>Pagamento</span>
@@ -38,14 +48,14 @@ export default function PaymentArea() {
         <Form>
           <div>
             <input
-              type="number"
               name="number"
               placeholder="Card Number"
+              pattern="[\d| ]{16,22}"
               onChange={(e) => handleInputChange(e)}
               onFocus={(e) => handleInputFocus(e)}
             />
             <span>E.g: 49...,51...,36...,37...</span>
-
+            <span>{card.number}</span>
           </div>
           <input
             type="text"
@@ -56,9 +66,9 @@ export default function PaymentArea() {
           />
           <div>
             <input
-              type="text"
               name="expiry"
               placeholder="Valid Thru"
+              pattern="\d\d/\d\d"
               onChange={(e) => handleInputChange(e)}
               onFocus={(e) => handleInputFocus(e)}
             />
