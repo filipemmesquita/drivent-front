@@ -2,9 +2,12 @@ import { useState } from 'react';
 import Cards from 'react-credit-cards';
 import 'react-credit-cards/es/styles-compiled.css';
 import styled from 'styled-components';
+import SummaryCard from '../../../components/Dashboard/Payment/SummaryCard';
+import PaymentConfirmed from './PaymentConfirmed';
+import { ConfirmButton } from './Styles';
 import * as cardUtils from '../../../utils/cardUtils.js';
 
-export default function PaymentArea() {
+export default function PaymentArea({ choiceTicket, choiceHosting }) {
   const [card, setCard] = useState (
     {
       cvc: '',
@@ -31,11 +34,26 @@ export default function PaymentArea() {
       ...card, focused: target.name
     });
   };
+  const [paymentConfirmed, setPaymentConfirmed]=useState(false);
+
+  function handleButton() {
+    //placeholder function
+    setPaymentConfirmed(true);
+  }
+  // eslint-disable-next-line no-console
+  console.log(card);
+
 
   return (
     <>
+      <span>Ingresso Escolhido</span>
+      <SummaryCard choiceTicket={choiceTicket} choiceHosting={choiceHosting} />
       <span>Pagamento</span>
-      <PaymentCard>
+      {paymentConfirmed ? (
+        <PaymentConfirmed choiceTicket={choiceTicket} choiceHosting={choiceHosting} />
+      ) : (
+        <>
+          <PaymentCard>
         <div>
           <Cards
             cvc={card.cvc}
@@ -81,9 +99,19 @@ export default function PaymentArea() {
           </div>
         </Form>
       </PaymentCard>
+          <Container>
+            <ConfirmButton onClick={handleButton}>
+              <h6>FINALIZAR PAGAMENTO</h6>
+            </ConfirmButton>
+          </Container>
+        </>
+      )}      
     </>
   );
 }
+const Container = styled.div`
+  margin-top: 44px;
+`;
 const PaymentCard = styled.div`
   padding-top: 20px;
   width: 100%;

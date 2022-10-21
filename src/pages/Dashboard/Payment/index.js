@@ -40,7 +40,7 @@ export default function Payment() {
       const choicesTickets = ticketsModality.map((ticket) => {
         return { ...ticket, choice: false };
       });
-
+      
       setReservationTickets(choicesTickets);
     }
     fetchData();
@@ -75,7 +75,7 @@ export default function Payment() {
         <h1>Ingresso e pagamento</h1>
 
         {paymentArea ? (
-          <PaymentArea />
+          <PaymentArea choiceTicket={choiceTicket} choiceHosting={choiceHosting} />
         ) : (
           <>
             {' '}
