@@ -55,7 +55,6 @@ export default function PaymentArea() {
               onFocus={(e) => handleInputFocus(e)}
             />
             <span>E.g: 49...,51...,36...,37...</span>
-            <span>{card.number}</span>
           </div>
           <input
             type="text"
