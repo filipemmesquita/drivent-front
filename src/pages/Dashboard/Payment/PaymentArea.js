@@ -41,8 +41,6 @@ export default function PaymentArea({ choiceTicket, choiceHosting }) {
     setPaymentConfirmed(true);
   }
   // eslint-disable-next-line no-console
-  console.log(card);
-
 
   return (
     <>
