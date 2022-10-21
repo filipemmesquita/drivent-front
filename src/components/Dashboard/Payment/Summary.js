@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export default function Resume({ choiceTicket, choiceHosting, setPaymentArea }) {
+export default function Summary({ choiceTicket, choiceHosting, setPaymentArea }) {
   function paymentArea() {
     setPaymentArea(true);
   }

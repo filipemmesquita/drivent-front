@@ -4,7 +4,7 @@ import { getReservationTicketsModality, getReservationHostingModality } from '..
 import { HostingContainer } from './Styles';
 import { renderTicketsModality } from './TicketFunctions';
 import { renderHostingModality } from './HostingFunctions';
-import Resume from '../../../components/Dashboard/Payment/Resume';
+import Summary from '../../../components/Dashboard/Payment/Summary';
 import useEnrollment from '../../../hooks/api/useEnrollment';
 import PaymentArea from './PaymentArea';
 
@@ -16,12 +16,14 @@ export default function Payment() {
   const { getEnrollment } = useEnrollment();
   const [userRegistred, setUserRegistred] = useState(false);
 
-  useEffect(async() => {
-    try {
-      await getEnrollment();
-      setUserRegistred(true);
-    } catch (err) {
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        await getEnrollment();
+        setUserRegistred(true);
+      } catch (err) {}
     }
+    fetchData();
   }, []);
 
   let choiceTicket = [];
@@ -56,14 +58,12 @@ export default function Payment() {
     fetchData();
   }, [withHotel]);
 
-  if(!userRegistred) {
+  if (!userRegistred) {
     return (
       <Container>
         <h1>Ingresso e pagamento</h1>
         <WarnRegistration>
-          <span>Você precisa completar sua inscrição antes
-                de prosseguir pra escolha de ingresso
-          </span>
+          <span>Você precisa completar sua inscrição antes de prosseguir pra escolha de ingresso</span>
         </WarnRegistration>
       </Container>
     );
@@ -89,7 +89,7 @@ export default function Payment() {
               <span>Ótimo! Agora escolha sua modalidade de hospedagem</span>
               <div className="contentSection">{renderHostingModality(reservationHostings, setReservationHostings)}</div>
             </HostingContainer>
-            <Resume choiceTicket={choiceTicket} choiceHosting={choiceHosting} setPaymentArea={setPaymentArea} />{' '}
+            <Summary choiceTicket={choiceTicket} choiceHosting={choiceHosting} setPaymentArea={setPaymentArea} />{' '}
           </>
         )}
       </Container>
@@ -119,11 +119,10 @@ const Container = styled.div`
 
 const WarnRegistration = styled.div`
   margin: 0 auto;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
   max-width: 400px;
   height: calc(100vh - 300px);
 `;
-
