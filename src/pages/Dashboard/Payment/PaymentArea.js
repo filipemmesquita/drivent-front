@@ -4,7 +4,6 @@ import 'react-credit-cards/es/styles-compiled.css';
 import styled from 'styled-components';
 import SummaryCard from '../../../components/Dashboard/Payment/SummaryCard';
 import PaymentConfirmed from './PaymentConfirmed';
-import { ConfirmButton } from './Styles';
 import * as cardUtils from '../../../utils/cardUtils.js';
 
 export default function PaymentArea({ choiceTicket, choiceHosting }) {
@@ -36,7 +35,8 @@ export default function PaymentArea({ choiceTicket, choiceHosting }) {
   };
   const [paymentConfirmed, setPaymentConfirmed] = useState(false);
 
-  function handleButton() {
+  async function handleSubmit(event) {
+    event.preventDefault();
     //placeholder function
     setPaymentConfirmed(true);
   }
@@ -51,51 +51,63 @@ export default function PaymentArea({ choiceTicket, choiceHosting }) {
         <PaymentConfirmed choiceTicket={choiceTicket} choiceHosting={choiceHosting} />
       ) : (
         <>
-          <PaymentCard>
-            <div>
-              <Cards cvc={card.cvc} expiry={card.expiry} name={card.name} number={card.number} focused={card.focused} />
-            </div>
-            <Form>
+          <form onSubmit={handleSubmit}>
+            <PaymentCard>
               <div>
-                <input
-                  name="number"
-                  placeholder="Card Number"
-                  pattern="[\d| ]{16,22}"
-                  onChange={(e) => handleInputChange(e)}
-                  onFocus={(e) => handleInputFocus(e)}
-                />
-                <span>E.g: 49...,51...,36...,37...</span>
-              </div>
-              <input
-                type="text"
-                name="name"
-                placeholder="Name"
-                onChange={(e) => handleInputChange(e)}
-                onFocus={(e) => handleInputFocus(e)}
-              />
-              <div>
-                <input
-                  name="expiry"
-                  placeholder="Valid Thru"
-                  pattern="\d\d/\d\d"
-                  onChange={(e) => handleInputChange(e)}
-                  onFocus={(e) => handleInputFocus(e)}
-                />
-                <input
-                  type="number"
-                  name="cvc"
-                  placeholder="CVC"
-                  onChange={(e) => handleInputChange(e)}
-                  onFocus={(e) => handleInputFocus(e)}
+                <Cards
+                  cvc={card.cvc}
+                  expiry={card.expiry}
+                  name={card.name}
+                  number={card.number}
+                  focused={card.focused}
                 />
               </div>
-            </Form>
-          </PaymentCard>
-          <Container>
-            <ConfirmButton onClick={handleButton}>
-              <h6>FINALIZAR PAGAMENTO</h6>
-            </ConfirmButton>
-          </Container>
+
+              <FormWrapper>
+                <div>
+                  <input
+                    name="number"
+                    placeholder="Card Number"
+                    pattern="[\d| ]{16,22}"
+                    onChange={(e) => handleInputChange(e)}
+                    onFocus={(e) => handleInputFocus(e)}
+                    minLength="16"
+                    required
+                  />
+                  <span>E.g: 49...,51...,36...,37...</span>
+                </div>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Name"
+                  onChange={(e) => handleInputChange(e)}
+                  onFocus={(e) => handleInputFocus(e)}
+                  required
+                />
+                <div>
+                  <input
+                    name="expiry"
+                    placeholder="Valid Thru"
+                    pattern="\d\d/\d\d"
+                    onChange={(e) => handleInputChange(e)}
+                    onFocus={(e) => handleInputFocus(e)}
+                    required
+                  />
+                  <input
+                    type="number"
+                    name="cvc"
+                    placeholder="CVC"
+                    onChange={(e) => handleInputChange(e)}
+                    onFocus={(e) => handleInputFocus(e)}
+                    required
+                  />
+                </div>
+              </FormWrapper>
+            </PaymentCard>
+            <Container>
+              <ConfirmButton type="submit" value="FINALIZAR PAGAMENTO" />
+            </Container>
+          </form>
         </>
       )}
     </>
@@ -112,7 +124,7 @@ const PaymentCard = styled.div`
   flex-direction: row;
   justify-content: space-between;
 `;
-const Form = styled.form`
+const FormWrapper = styled.div`
   width: 100%;
   padding-left: 20px;
   display: flex;
@@ -143,5 +155,29 @@ const Form = styled.form`
         font-size: 14px;
       }
     }
+  }
+`;
+
+const ConfirmButton = styled.input`
+  width: 182px;
+  height: 37px;
+  margin-top: 14px;
+  background-color: #e0e0e0;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: none;
+
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  font-family: 'Roboto';
+
+  color: #000000;
+  cursor: pointer;
+  :hover {
+    opacity: 0.7;
   }
 `;
