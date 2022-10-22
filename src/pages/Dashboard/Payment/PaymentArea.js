@@ -8,14 +8,13 @@ import { ConfirmButton } from './Styles';
 import * as cardUtils from '../../../utils/cardUtils.js';
 
 export default function PaymentArea({ choiceTicket, choiceHosting }) {
-  const [card, setCard] = useState (
-    {
-      cvc: '',
-      expiry: '',
-      name: '',
-      number: '',
-      focused: ''
-    });
+  const [card, setCard] = useState({
+    cvc: '',
+    expiry: '',
+    name: '',
+    number: '',
+    focused: '',
+  });
   const handleInputChange = ({ target }) => {
     if (target.name === 'number') {
       target.value = cardUtils.formatCreditCardNumber(target.value);
@@ -31,10 +30,11 @@ export default function PaymentArea({ choiceTicket, choiceHosting }) {
   };
   const handleInputFocus = ({ target }) => {
     setCard({
-      ...card, focused: target.name
+      ...card,
+      focused: target.name,
     });
   };
-  const [paymentConfirmed, setPaymentConfirmed]=useState(false);
+  const [paymentConfirmed, setPaymentConfirmed] = useState(false);
 
   function handleButton() {
     //placeholder function
@@ -52,58 +52,52 @@ export default function PaymentArea({ choiceTicket, choiceHosting }) {
       ) : (
         <>
           <PaymentCard>
-        <div>
-          <Cards
-            cvc={card.cvc}
-            expiry={card.expiry}
-            name={card.name}
-            number={card.number} 
-            focused={card.focused}
-          />
-        </div>
-        <Form>
-          <div>
-            <input
-              name="number"
-              placeholder="Card Number"
-              pattern="[\d| ]{16,22}"
-              onChange={(e) => handleInputChange(e)}
-              onFocus={(e) => handleInputFocus(e)}
-            />
-            <span>E.g: 49...,51...,36...,37...</span>
-          </div>
-          <input
-            type="text"
-            name="name"
-            placeholder="Name"
-            onChange={(e) => handleInputChange(e)}
-            onFocus={(e) => handleInputFocus(e)}
-          />
-          <div>
-            <input
-              name="expiry"
-              placeholder="Valid Thru"
-              pattern="\d\d/\d\d"
-              onChange={(e) => handleInputChange(e)}
-              onFocus={(e) => handleInputFocus(e)}
-            />
-            <input
-              type="number"
-              name="cvc"
-              placeholder="CVC"
-              onChange={(e) => handleInputChange(e)}
-              onFocus={(e) => handleInputFocus(e)}
-            />
-          </div>
-        </Form>
-      </PaymentCard>
+            <div>
+              <Cards cvc={card.cvc} expiry={card.expiry} name={card.name} number={card.number} focused={card.focused} />
+            </div>
+            <Form>
+              <div>
+                <input
+                  name="number"
+                  placeholder="Card Number"
+                  pattern="[\d| ]{16,22}"
+                  onChange={(e) => handleInputChange(e)}
+                  onFocus={(e) => handleInputFocus(e)}
+                />
+                <span>E.g: 49...,51...,36...,37...</span>
+              </div>
+              <input
+                type="text"
+                name="name"
+                placeholder="Name"
+                onChange={(e) => handleInputChange(e)}
+                onFocus={(e) => handleInputFocus(e)}
+              />
+              <div>
+                <input
+                  name="expiry"
+                  placeholder="Valid Thru"
+                  pattern="\d\d/\d\d"
+                  onChange={(e) => handleInputChange(e)}
+                  onFocus={(e) => handleInputFocus(e)}
+                />
+                <input
+                  type="number"
+                  name="cvc"
+                  placeholder="CVC"
+                  onChange={(e) => handleInputChange(e)}
+                  onFocus={(e) => handleInputFocus(e)}
+                />
+              </div>
+            </Form>
+          </PaymentCard>
           <Container>
             <ConfirmButton onClick={handleButton}>
               <h6>FINALIZAR PAGAMENTO</h6>
             </ConfirmButton>
           </Container>
         </>
-      )}      
+      )}
     </>
   );
 }
@@ -114,15 +108,15 @@ const PaymentCard = styled.div`
   padding-top: 20px;
   width: 100%;
   max-width: 670px;
-  display:flex;
-  flex-direction:row;
+  display: flex;
+  flex-direction: row;
   justify-content: space-between;
 `;
 const Form = styled.form`
   width: 100%;
   padding-left: 20px;
-  display:flex;
-  flex-direction:column;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
   input {
     border-radius: 10px;
@@ -133,21 +127,21 @@ const Form = styled.form`
   }
   > * {
     &:nth-child(3) {
-        display:flex;
-        gap: 10px;
-        input {
+      display: flex;
+      gap: 10px;
+      input {
         max-width: 50%;
-    }
+      }
     }
   }
   > * {
     &:first-child {
-        input {
-            margin-bottom:5px;
-        }
-        span {
-            font-size: 14px;
-        }
+      input {
+        margin-bottom: 5px;
+      }
+      span {
+        font-size: 14px;
+      }
     }
   }
 `;
