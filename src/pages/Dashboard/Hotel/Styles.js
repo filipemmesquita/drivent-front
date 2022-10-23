@@ -17,7 +17,7 @@ const Container = styled.div`
 const HotelContainer = styled.div`
   display: flex;
   gap: 20px;
-  margin-top:18px;
+  margin-top: 18px;
 `;
 
 const HotelSection = styled.div`
@@ -63,4 +63,61 @@ const HotelSection = styled.div`
 
   cursor: pointer;
 `;
-export { Container, HotelContainer, HotelSection };
+
+const RoomsContainer = styled.div`
+  display: ${(props) => (props.isHotelSelected ? 'block' : 'none')};
+  margin-top: 40px;
+  .title {
+    font-size: 20px;
+    color: #8e8e8e;
+  }
+  display: grid;
+`;
+
+const RoomSection = styled.div`
+  width: 190px;
+  height: 45px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #cecece;
+  padding: 0px 10px;
+  background-color: ${(props) => (props.isAllRoomOcupped ? '#CECECE' : props.isSelected ? '#FFEED2': 'none')};
+  color: ${(props) => (props.isAllRoomOcupped ? '#9D9D9D' : 'black')};
+
+  .acommodations {
+    display: flex;
+    gap: 7px;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  button {
+    background: none;
+    border: none;
+  }
+
+  .available {
+    cursor: pointer;
+  }
+
+  .available,
+  .ocupped {
+    color: black;
+  }
+
+  .roomNumber {
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .selected {
+    color: #FF4791;
+  }
+`;
+
+export { Container, HotelContainer, HotelSection, RoomsContainer, RoomSection };
