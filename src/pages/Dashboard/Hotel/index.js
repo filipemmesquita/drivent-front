@@ -1,6 +1,7 @@
 import { useEffect, useState, useContext } from 'react';
 import { getListOfHotels } from '../../../services/hotelAPI';
 import { Container, HotelContainer, RoomsContainer } from './Styles';
+import { HiOutlineUser, HiUser } from 'react-icons/hi';
 import { renderHotels, renderHotelRooms } from './HotelFunctions';
 
 export default function Hotel() {
@@ -29,8 +30,22 @@ export default function Hotel() {
             : 'Carregando...'}
         </HotelContainer>
         <RoomsContainer isHotelSelected={isHotelSelected}>
-          <span className='title'>Ótima pedida! Agora escolha seu quarto:</span>
-          <span>{renderHotelRooms(hotelRooms, setHotelRooms)}</span>
+          <span className="title">Ótima pedida! Agora escolha seu quarto:</span>
+          <div className="legend">
+            <div className="availableLegend">
+              <HiOutlineUser className="icon available" />
+              Disponível
+            </div>
+            <div className="ocuppedLegend">
+              <HiUser className="icon ocupped" />
+              Indisponível
+            </div>
+            <div className="allRoomOcuppedLegend">
+              <HiUser className="icon allOcuppedIcon" />
+              Totalmente ocupado
+            </div>
+          </div>
+          <div className="roomsSection">{renderHotelRooms(hotelRooms, setHotelRooms)}</div>
         </RoomsContainer>
       </Container>
     </>

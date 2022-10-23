@@ -65,13 +65,38 @@ const HotelSection = styled.div`
 `;
 
 const RoomsContainer = styled.div`
-  display: ${(props) => (props.isHotelSelected ? 'block' : 'none')};
+  display: ${(props) => (props.isHotelSelected ? 'flex' : 'none')};
+  flex-direction: column;
+  gap:15px;
   margin-top: 40px;
   .title {
     font-size: 20px;
     color: #8e8e8e;
   }
-  display: grid;
+  
+  .roomsSection{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    row-gap: 10px;
+  }
+
+  .legend{
+    display: flex;
+    gap:16px;
+
+    div{
+      display: flex;
+      align-items: center;
+    }
+
+    .icon{
+      font-size: 20px;
+    }
+
+    .allOcuppedIcon{
+      color:#9D9D9D;
+    }
+  }
 `;
 
 const RoomSection = styled.div`
