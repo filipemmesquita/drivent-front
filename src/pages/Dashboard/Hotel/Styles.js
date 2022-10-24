@@ -1,0 +1,148 @@
+import styled from 'styled-components';
+
+const Container = styled.div`
+  font-family: 'Roboto';
+  h1 {
+    color: black;
+    font-size: 34px;
+    margin-bottom: 36px;
+  }
+
+  .choice {
+    color: #8e8e8e;
+    font-size: 23px;
+  }
+`;
+
+const HotelContainer = styled.div`
+  display: flex;
+  gap: 20px;
+  margin-top: 18px;
+`;
+
+const HotelSection = styled.div`
+  width: 196px;
+  height: 264px;
+  background-color: ${(props) => (props.isSelected ? '#FFEED2' : '#F1F1F1')};
+  box-shadow: ${(props) => (props.isSelected ? '2px 2px 2px 1px lightgray' : 'white')};
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  .hotelInfos {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+
+    img {
+      width: 168px;
+      height: 109px;
+      border-radius: 5px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 400;
+      color: #343434;
+    }
+
+    span,
+    h3 {
+      font-size: 12px;
+      color: #3c3c3c;
+    }
+
+    h3 {
+      font-weight: bold;
+    }
+  }
+
+  cursor: pointer;
+`;
+
+const RoomsContainer = styled.div`
+  display: ${(props) => (props.isHotelSelected ? 'flex' : 'none')};
+  flex-direction: column;
+  gap:15px;
+  margin-top: 40px;
+  .title {
+    font-size: 20px;
+    color: #8e8e8e;
+  }
+  
+  .roomsSection{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    row-gap: 10px;
+  }
+
+  .legend{
+    display: flex;
+    gap:16px;
+
+    div{
+      display: flex;
+      align-items: center;
+    }
+
+    .icon{
+      font-size: 20px;
+    }
+
+    .allOcuppedIcon{
+      color:#9D9D9D;
+    }
+  }
+`;
+
+const RoomSection = styled.div`
+  width: 190px;
+  height: 45px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #cecece;
+  padding: 0px 10px;
+  background-color: ${(props) => (props.isAllRoomOcupped ? '#CECECE' : props.isSelected ? '#FFEED2': 'none')};
+  color: ${(props) => (props.isAllRoomOcupped ? '#9D9D9D' : 'black')};
+
+  .acommodations {
+    display: flex;
+    gap: 7px;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  button {
+    background: none;
+    border: none;
+  }
+
+  .available {
+    cursor: pointer;
+  }
+
+  .available,
+  .ocupped {
+    color: black;
+  }
+
+  .roomNumber {
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .selected {
+    color: #FF4791;
+  }
+`;
+
+export { Container, HotelContainer, HotelSection, RoomsContainer, RoomSection };
