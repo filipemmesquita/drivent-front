@@ -1,4 +1,4 @@
-version: "3.8"
+version: '3.8'
 services:
   drivent-production:
     build:
@@ -6,14 +6,15 @@ services:
       dockerfile: Dockerfile
     container_name: drivent-front
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "5"
+        max-size: '10m'
+        max-file: '5'
     working_dir: /usr/src/drivent
     command: npm run build
     environment:
       NODE_ENV: production
       REACT_APP_API_BASE_URL: ${REACT_APP_API_BASE_URL}
+      GENERATE_SOURCEMAP: false
     volumes:
       - /usr/src/drivent/front-end:/usr/src/drivent/build
