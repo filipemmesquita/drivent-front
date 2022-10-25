@@ -148,18 +148,31 @@ const RoomSection = styled.div`
 const ReservateButton = styled.button`
   width: 182px;
   height: 37px;
-  background: #E0E0E0;
+  background: #e0e0e0;
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.25);
   border-radius: 4px;
-  border:none;
+  border: none;
 
   font-size: 14px;
   font-family: 'Roboto';
   cursor: pointer;
 
-  :hover{
+  :hover {
     background-color: lightgray;
   }
 `;
 
-export { Container, HotelContainer, HotelSection, RoomsContainer, RoomSection, ReservateButton };
+const InfosReservationSection = styled(HotelSection)`
+  background-color: #ffeed2;
+  margin-top:14px;
+`;
+
+export {
+  Container,
+  HotelContainer,
+  HotelSection,
+  RoomsContainer,
+  RoomSection,
+  ReservateButton,
+  InfosReservationSection,
+};

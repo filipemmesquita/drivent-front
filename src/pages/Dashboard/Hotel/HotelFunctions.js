@@ -1,4 +1,4 @@
-import { HotelSection, RoomSection } from './Styles';
+import { HotelSection, RoomSection, InfosReservationSection } from './Styles';
 import { getHotelRooms } from '../../../services/hotelAPI';
 import { HiOutlineUser, HiUser } from 'react-icons/hi';
 import { verifyIsAvailableRoom } from '../../../utils/hotelUtils';
@@ -130,4 +130,30 @@ function selectAcommodation(acommodationId, roomId, hotelRooms, setHotelRooms, s
   });
 
   setHotelRooms(selectedRooms);
+}
+
+export function renderReservationInfos(reservationInfos) {
+  const { imageUrl, name, roomNumber, modalityType, confirmedPeoples } = reservationInfos;
+
+  return (
+    <>
+      <span className="choice">Você já escolheu seu quarto:</span>
+      <InfosReservationSection>
+        <div className="hotelInfos">
+          <img src={imageUrl} />
+          <h2>{name}</h2>
+          <div>
+            <h3>Quarto Reservado</h3>
+            <span>
+              {roomNumber} {`(${modalityType})`}
+            </span>
+          </div>
+          <div>
+            <h3>Pessoas no seu quarto</h3>
+            <span>{confirmedPeoples > 0 ? `Você e mais ${confirmedPeoples}` : 'Somente você'}</span>
+          </div>
+        </div>
+      </InfosReservationSection>
+    </>
+  );
 }

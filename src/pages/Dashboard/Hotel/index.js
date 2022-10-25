@@ -1,15 +1,24 @@
 import { useEffect, useState } from 'react';
-import { getListOfHotels, reservateHotelAcommodation } from '../../../services/hotelAPI';
+import { getListOfHotels, reservateHotelAcommodation, getReservationInfos } from '../../../services/hotelAPI';
 import { Container, HotelContainer, RoomsContainer, ReservateButton } from './Styles';
 import { HiOutlineUser, HiUser } from 'react-icons/hi';
-import { renderHotels, renderHotelRooms } from './HotelFunctions';
+import { renderHotels, renderHotelRooms, renderReservationInfos } from './HotelFunctions';
 
 export default function Hotel() {
   const [hotels, setHotels] = useState([]);
   const [isHotelSelected, setIsHotelSelected] = useState(false);
   const [hotelRooms, setHotelRooms] = useState([]);
   const [reservedAcommodation, setReservedAcommodation] = useState(null);
+  const [reservationInfos, setReservationInfos] = useState({});
   const { token } = JSON.parse(localStorage.getItem('userData'));
+
+  useEffect(() => {
+    async function fetchData() {
+      const response = await getReservationInfos(token);
+      setReservationInfos(response);
+    }
+    fetchData();
+  }, []);
 
   useEffect(() => {
     async function fetchData() {
@@ -21,43 +30,52 @@ export default function Hotel() {
   }, []);
 
   async function reservateAcommodation() {
-    console.log(reservedAcommodation);
     await reservateHotelAcommodation(reservedAcommodation, token);
+    const response = await getReservationInfos(token);
+    setReservationInfos(response);
   }
 
   return (
     <>
       <Container>
         <h1>Escolha de hotel e quarto</h1>
-        <span className="choice">Primeiro, escolha seu hotel</span>
-        <HotelContainer>
-          {hotels && hotels.length > 0
-            ? renderHotels(hotels, setHotels, setIsHotelSelected, setHotelRooms, setReservedAcommodation, token)
-            : 'Carregando...'}
-        </HotelContainer>
-        <RoomsContainer isHotelSelected={isHotelSelected}>
-          <span className="title">Ótima pedida! Agora escolha seu quarto:</span>
-          <div className="legend">
-            <div className="availableLegend">
-              <HiOutlineUser className="icon available" />
-              Disponível
-            </div>
-            <div className="ocuppedLegend">
-              <HiUser className="icon ocupped" />
-              Indisponível
-            </div>
-            <div className="allRoomOcuppedLegend">
-              <HiUser className="icon allOcuppedIcon" />
-              Totalmente ocupado
-            </div>
-          </div>
-          <div className="roomsSection">{renderHotelRooms(hotelRooms, setHotelRooms, setReservedAcommodation)}</div>
-          {reservedAcommodation ? (
-            <ReservateButton onClick={() => reservateAcommodation()}>Reservar quarto</ReservateButton>
-          ) : (
-            <ReservateButton disabled>Selecione uma acomodação</ReservateButton>
-          )}
-        </RoomsContainer>
+        {reservationInfos.name ? (
+          <>
+            {renderReservationInfos(reservationInfos)}
+          </>
+        ) : (
+          <>
+            <span className="choice">Primeiro, escolha seu hotel</span>
+            <HotelContainer>
+              {hotels && hotels.length > 0
+                ? renderHotels(hotels, setHotels, setIsHotelSelected, setHotelRooms, setReservedAcommodation, token)
+                : 'Carregando...'}
+            </HotelContainer>
+            <RoomsContainer isHotelSelected={isHotelSelected}>
+              <span className="title">Ótima pedida! Agora escolha seu quarto:</span>
+              <div className="legend">
+                <div className="availableLegend">
+                  <HiOutlineUser className="icon available" />
+                  Disponível
+                </div>
+                <div className="ocuppedLegend">
+                  <HiUser className="icon ocupped" />
+                  Indisponível
+                </div>
+                <div className="allRoomOcuppedLegend">
+                  <HiUser className="icon allOcuppedIcon" />
+                  Totalmente ocupado
+                </div>
+              </div>
+              <div className="roomsSection">{renderHotelRooms(hotelRooms, setHotelRooms, setReservedAcommodation)}</div>
+              {reservedAcommodation ? (
+                <ReservateButton onClick={() => reservateAcommodation()}>Reservar quarto</ReservateButton>
+              ) : (
+                <ReservateButton disabled>Selecione uma acomodação</ReservateButton>
+              )}
+            </RoomsContainer>
+          </>
+        )}
       </Container>
     </>
   );
