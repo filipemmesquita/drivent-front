@@ -46,3 +46,18 @@ export async function reservateHotelAcommodation(acommodationId, token) {
     toast('Não foi possível efetuar a reserva.');
   }
 }
+
+export async function getReservationInfos(token) {
+  try {
+    const config = {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    const { data } = await api.get('/hotels/reservations', config);
+    return data;
+  } catch (error) {
+    toast('Não foi possível carregar as informações da reserva.');
+  }
+}
