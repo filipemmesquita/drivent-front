@@ -25,9 +25,24 @@ export async function getHotelRooms(hotelId, token) {
     };
     let { data } = await api.get(`/hotels/${hotelId}/rooms`, config);
     data = await addChoicePropertyInHotelRooms(data);
-    
+
     return data;
   } catch (error) {
     toast('Não foi possível carregar os quartos dos hotéis.');
+  }
+}
+
+export async function reservateHotelAcommodation(acommodationId, token) {
+  try {
+    const config = {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    await api.post(`/hotels/reservations/rooms/${acommodationId}`, null, config);
+    toast('Reserva efetuada com sucesso.');
+  } catch (error) {
+    toast('Não foi possível efetuar a reserva.');
   }
 }

@@ -3,13 +3,15 @@ import { getHotelRooms } from '../../../services/hotelAPI';
 import { HiOutlineUser, HiUser } from 'react-icons/hi';
 import { verifyIsAvailableRoom } from '../../../utils/hotelUtils';
 
-export function renderHotels(hotelsArr, setHotels, setIsHotelSelected, setHotelRooms, token) {
+export function renderHotels(hotelsArr, setHotels, setIsHotelSelected, setHotelRooms, setReservedAcommodation, token) {
   const hotels = hotelsArr.map((hotel) => {
     return (
       <HotelSection
         key={hotel.id}
         isSelected={hotel.choice}
-        onClick={() => choiceHotel(hotel.id, hotelsArr, setHotels, setIsHotelSelected, setHotelRooms, token)}
+        onClick={() =>
+          choiceHotel(hotel.id, hotelsArr, setHotels, setIsHotelSelected, setHotelRooms, setReservedAcommodation, token)
+        }
       >
         <div className="hotelInfos">
           <img src={hotel.imageUrl} />
@@ -30,14 +32,22 @@ export function renderHotels(hotelsArr, setHotels, setIsHotelSelected, setHotelR
   return hotels;
 }
 
-async function choiceHotel(hotelId, hotels, setHotels, setIsHotelSelected, setHotelRooms, token) {
+async function choiceHotel(
+  hotelId,
+  hotels,
+  setHotels,
+  setIsHotelSelected,
+  setHotelRooms,
+  setReservedAcommodation,
+  token
+) {
   const choices = hotels.map((hotel) => {
     if (hotel.id === hotelId) {
       async function getRooms() {
         const response = await getHotelRooms(hotelId, token);
         setHotelRooms(response);
       }
-
+      setReservedAcommodation(null);
       getRooms();
       setIsHotelSelected(true);
       return { ...hotel, choice: true };
@@ -49,10 +59,14 @@ async function choiceHotel(hotelId, hotels, setHotels, setIsHotelSelected, setHo
   setHotels(choices);
 }
 
-export function renderHotelRooms(hotelRooms, setHotelRooms) {
+export function renderHotelRooms(hotelRooms, setHotelRooms, setReservedAcommodation) {
   const rooms = hotelRooms.map((room) => {
     return (
-      <RoomSection key={room.id} isAllRoomOcupped={verifyIsAvailableRoom(room.acommodations)} isSelected={room.isSelected}>
+      <RoomSection
+        key={room.id}
+        isAllRoomOcupped={verifyIsAvailableRoom(room.acommodations)}
+        isSelected={room.isSelected}
+      >
         <span className="roomNumber">{room.roomNumber}</span>
         <div className="acommodations">
           {room.acommodations.map((acommodation) => {
@@ -69,7 +83,15 @@ export function renderHotelRooms(hotelRooms, setHotelRooms) {
                   </button>
                 ) : (
                   <button
-                    onClick={() => selectAcommodation(acommodation.acommodationId, room.id, hotelRooms, setHotelRooms)}
+                    onClick={() =>
+                      selectAcommodation(
+                        acommodation.acommodationId,
+                        room.id,
+                        hotelRooms,
+                        setHotelRooms,
+                        setReservedAcommodation
+                      )
+                    }
                   >
                     {acommodation.selected ? (
                       <HiUser className="icon selected" />
@@ -89,7 +111,7 @@ export function renderHotelRooms(hotelRooms, setHotelRooms) {
   return rooms;
 }
 
-function selectAcommodation(acommodationId, roomId, hotelRooms, setHotelRooms) {
+function selectAcommodation(acommodationId, roomId, hotelRooms, setHotelRooms, setReservedAcommodation) {
   const selectedRooms = hotelRooms.map((room) => {
     if (room.id === roomId) {
       room = { ...room, isSelected: true };
@@ -98,6 +120,7 @@ function selectAcommodation(acommodationId, roomId, hotelRooms, setHotelRooms) {
     }
     const newAcommodations = room.acommodations.map((acommodation) => {
       if (acommodation.acommodationId === acommodationId) {
+        setReservedAcommodation(acommodationId);
         return { ...acommodation, selected: true };
       } else {
         return { ...acommodation, selected: false };

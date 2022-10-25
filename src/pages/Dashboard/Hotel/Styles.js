@@ -67,34 +67,34 @@ const HotelSection = styled.div`
 const RoomsContainer = styled.div`
   display: ${(props) => (props.isHotelSelected ? 'flex' : 'none')};
   flex-direction: column;
-  gap:15px;
+  gap: 15px;
   margin-top: 40px;
   .title {
     font-size: 20px;
     color: #8e8e8e;
   }
-  
-  .roomsSection{
+
+  .roomsSection {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
     row-gap: 10px;
   }
 
-  .legend{
+  .legend {
     display: flex;
-    gap:16px;
+    gap: 16px;
 
-    div{
+    div {
       display: flex;
       align-items: center;
     }
 
-    .icon{
+    .icon {
       font-size: 20px;
     }
 
-    .allOcuppedIcon{
-      color:#9D9D9D;
+    .allOcuppedIcon {
+      color: #9d9d9d;
     }
   }
 `;
@@ -108,7 +108,7 @@ const RoomSection = styled.div`
   align-items: center;
   border: 1px solid #cecece;
   padding: 0px 10px;
-  background-color: ${(props) => (props.isAllRoomOcupped ? '#CECECE' : props.isSelected ? '#FFEED2': 'none')};
+  background-color: ${(props) => (props.isAllRoomOcupped ? '#CECECE' : props.isSelected ? '#FFEED2' : 'none')};
   color: ${(props) => (props.isAllRoomOcupped ? '#9D9D9D' : 'black')};
 
   .acommodations {
@@ -141,8 +141,25 @@ const RoomSection = styled.div`
   }
 
   .selected {
-    color: #FF4791;
+    color: #ff4791;
   }
 `;
 
-export { Container, HotelContainer, HotelSection, RoomsContainer, RoomSection };
+const ReservateButton = styled.button`
+  width: 182px;
+  height: 37px;
+  background: #E0E0E0;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  border:none;
+
+  font-size: 14px;
+  font-family: 'Roboto';
+  cursor: pointer;
+
+  :hover{
+    background-color: lightgray;
+  }
+`;
+
+export { Container, HotelContainer, HotelSection, RoomsContainer, RoomSection, ReservateButton };
