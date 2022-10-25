@@ -53,7 +53,7 @@ export default function SignIn() {
           <Input label="Senha" type="password" fullWidth value={password} onChange={e => setPassword(e.target.value)} />
           <Button type="submit" color="primary" fullWidth disabled={loadingSignIn}>Entrar</Button>
         </form>
-        <Button color="primary" fullWidth disabled={loadingSignIn} onClick={redirectToGithub}>Entrar</Button>
+        <Button color="primary" fullWidth disabled={loadingSignIn} onClick={redirectToGithub}>Entrar com Github</Button>
 
       </Row>
       <Row>
