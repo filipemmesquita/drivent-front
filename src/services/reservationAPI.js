@@ -6,7 +6,7 @@ export async function getReservationTicketsModality() {
     const { data } = await api.get('/reservation/tickets');
     return data;
   } catch (error) {
-    toast('Não foi possível carregar as modalidades dos tickets.' );
+    toast('Não foi possível carregar as modalidades dos tickets.');
   }
 }
 
@@ -15,6 +15,20 @@ export async function getReservationHostingModality() {
     const { data } = await api.get('/reservation/hostings');
     return data;
   } catch (error) {
-    toast('Não foi possível carregar as modalidades dos hotéis.' );
+    toast('Não foi possível carregar as modalidades dos hotéis.');
+  }
+}
+
+export async function getPaidReservation(token) {
+  try {
+    const config = {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+    let { data } = await api.get('/reservation', config);
+    return data;
+  } catch (error) {
+    toast('Não foi possível obter a reserva paga');
   }
 }
