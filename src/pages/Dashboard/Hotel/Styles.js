@@ -2,6 +2,7 @@ import styled from 'styled-components';
 
 const Container = styled.div`
   font-family: 'Roboto';
+  height: 80%;
   h1 {
     color: black;
     font-size: 34px;
@@ -152,6 +153,7 @@ const ReservateButton = styled.button`
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.25);
   border-radius: 4px;
   border: none;
+  margin-bottom: 40px;
 
   font-size: 14px;
   font-family: 'Roboto';
@@ -162,9 +164,26 @@ const ReservateButton = styled.button`
   }
 `;
 
+const Content = styled.div`
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  div {
+    text-align: center;
+  }
+  span {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 23px;
+    color: #8e8e8e;
+  }
+`;
+
 const InfosReservationSection = styled(HotelSection)`
   background-color: #ffeed2;
-  margin-top:14px;
+  margin-top: 14px;
 `;
 
 export {
@@ -175,4 +194,5 @@ export {
   RoomSection,
   ReservateButton,
   InfosReservationSection,
+  Content,
 };

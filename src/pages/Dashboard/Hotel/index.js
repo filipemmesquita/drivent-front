@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getListOfHotels, reservateHotelAcommodation, getReservationInfos } from '../../../services/hotelAPI';
-import { Container, HotelContainer, RoomsContainer, ReservateButton } from './Styles';
+import { getPaidReservation } from '../../../services/reservationAPI';
+import { Container, HotelContainer, RoomsContainer, ReservateButton, Content } from './Styles';
 import { HiOutlineUser, HiUser } from 'react-icons/hi';
 import { renderHotels, renderHotelRooms, renderReservationInfos } from './HotelFunctions';
 
@@ -10,7 +11,10 @@ export default function Hotel() {
   const [hotelRooms, setHotelRooms] = useState([]);
   const [reservedAcommodation, setReservedAcommodation] = useState(null);
   const [reservationInfos, setReservationInfos] = useState({});
+  const [hotelChoice, setHotelChoice] = useState({});
   const { token } = JSON.parse(localStorage.getItem('userData'));
+
+  console.log(hotelChoice);
 
   useEffect(() => {
     async function fetchData() {
@@ -29,10 +33,52 @@ export default function Hotel() {
     fetchData();
   }, []);
 
+  useEffect(() => {
+    async function fetchData() {
+      const response = await getPaidReservation(token);
+      setHotelChoice(response);
+    }
+    fetchData();
+  }, []);
+
   async function reservateAcommodation() {
     await reservateHotelAcommodation(reservedAcommodation, token);
     const response = await getReservationInfos(token);
     setReservationInfos(response);
+  }
+
+  if (!hotelChoice) {
+    return (
+      <>
+        <Container>
+          <h1>Escolha de hotel e quarto</h1>
+          <Content>
+            <div>
+              <span>
+                Você precisa ter confirmado pagamento antes <br /> de fazer a escolha de hospedagem
+              </span>
+            </div>
+          </Content>
+        </Container>
+      </>
+    );
+  }
+
+  if (hotelChoice.Hosting && hotelChoice.Hosting.modality === 'Sem_Hotel') {
+    return (
+      <>
+        <Container>
+          <h1>Escolha de hotel e quarto</h1>
+          <Content>
+            <div>
+              <span>
+                Sua modalidade de ingresso não inclui hospedagem <br /> Prossiga para a escolha de atividades
+              </span>
+            </div>
+          </Content>
+        </Container>
+      </>
+    );
   }
 
   return (
@@ -40,9 +86,7 @@ export default function Hotel() {
       <Container>
         <h1>Escolha de hotel e quarto</h1>
         {reservationInfos.name ? (
-          <>
-            {renderReservationInfos(reservationInfos)}
-          </>
+          <>{renderReservationInfos(reservationInfos)}</>
         ) : (
           <>
             <span className="choice">Primeiro, escolha seu hotel</span>
