@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { getReservationTicketsModality, getReservationHostingModality } from '../../../services/reservationApi';
+import { getReservationTicketsModality, getReservationHostingModality } from '../../../services/ticketReservationApi';
 import { HostingContainer } from './Styles';
 import { renderTicketsModality } from './TicketFunctions';
 import { renderHostingModality } from './HostingFunctions';
 import Summary from '../../../components/Dashboard/Payment/Summary';
 import useEnrollment from '../../../hooks/api/useEnrollment';
 import PaymentArea from './PaymentArea';
+import { getPaidReservation } from '../../../services/ticketReservationApi';
+import useToken from '../../../hooks/useToken';
 
 export default function Payment() {
   const [reservationTickets, setReservationTickets] = useState([]);
@@ -15,6 +17,8 @@ export default function Payment() {
   const [paymentArea, setPaymentArea] = useState(false);
   const { getEnrollment } = useEnrollment();
   const [userRegistred, setUserRegistred] = useState(false);
+  const [alreadyPaid, setAlreadyPaid] = useState(false);
+  const token = useToken();
 
   useEffect(() => {
     async function fetchData() {
@@ -22,6 +26,15 @@ export default function Payment() {
         await getEnrollment();
         setUserRegistred(true);
       } catch (err) {}
+    }
+    fetchData();
+  }, []);
+  useEffect(() => {
+    async function fetchData() {
+      const response = await getPaidReservation(token);
+      if (response) {
+        setAlreadyPaid(true);
+      }
     }
     fetchData();
   }, []);
@@ -40,7 +53,7 @@ export default function Payment() {
       const choicesTickets = ticketsModality.map((ticket) => {
         return { ...ticket, choice: false };
       });
-      
+
       setReservationTickets(choicesTickets);
     }
     fetchData();
@@ -64,6 +77,16 @@ export default function Payment() {
         <h1>Ingresso e pagamento</h1>
         <WarnRegistration>
           <span>Você precisa completar sua inscrição antes de prosseguir pra escolha de ingresso</span>
+        </WarnRegistration>
+      </Container>
+    );
+  }
+  if (alreadyPaid) {
+    return (
+      <Container>
+        <h1>Ingresso e pagamento</h1>
+        <WarnRegistration>
+          <span>Você já tem um ingresso reservado! Vá para escolha de hotel!</span>
         </WarnRegistration>
       </Container>
     );
