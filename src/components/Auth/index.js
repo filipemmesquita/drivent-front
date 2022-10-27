@@ -26,4 +26,9 @@ export const Row = styled.div`
   align-items: center;
   justify-content: flex-start;
   width: 100%;
+  a {
+    color: inherit; 
+    text-decoration: inherit; 
+    width: 100%;
+  }
 `;
