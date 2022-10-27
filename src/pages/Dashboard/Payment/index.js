@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
-import { getReservationTicketsModality, getReservationHostingModality } from '../../../services/reservationAPI';
+import { getReservationTicketsModality, getReservationHostingModality } from '../../../services/reservationApi';
 import { HostingContainer } from './Styles';
 import { renderTicketsModality } from './TicketFunctions';
 import { renderHostingModality } from './HostingFunctions';
