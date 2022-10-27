@@ -3,18 +3,18 @@ import useToken from '../useToken';
 
 import * as reservationApi from '../../services/ticketReservationApi';
 
-export default function useSaveReservation() {
+export default function useSaveTicketReservation() {
   const token = useToken();
 
   const {
-    loading: saveReservationLoading,
-    error: saveReservationError,
-    act: saveReservation,
+    loading: saveTicketReservationLoading,
+    error: saveTicketReservationError,
+    act: saveTicketReservation,
   } = useAsync((data) => reservationApi.save(data, token), false);
 
   return {
-    saveReservationLoading,
-    saveReservationError,
-    saveReservation,
+    saveTicketReservationLoading,
+    saveTicketReservationError,
+    saveTicketReservation,
   };
 }
