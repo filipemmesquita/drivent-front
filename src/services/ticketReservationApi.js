@@ -29,7 +29,8 @@ export async function getPaidReservation(token) {
     let { data } = await api.get('/reservation', config);
     return data;
   } catch (error) {
-    toast('Não foi possível obter a reserva paga');
+    console.log(error);
+    return null;
   }
 }
 
