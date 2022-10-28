@@ -2,8 +2,6 @@ import { useContext } from 'react';
 
 import AuthLayout from '../../layouts/Auth';
 
-import { Row } from '../../components/Auth';
-
 import EventInfoContext from '../../contexts/EventInfoContext';
 
 import { useEffect } from 'react';
@@ -11,6 +9,8 @@ import instance from '../../services/api';
 import UserContext from '../../contexts/UserContext';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { AiFillGithub } from 'react-icons/ai';
+import styled from 'styled-components';
 
 export default function Loading() {
   const { eventInfo } = useContext(EventInfoContext);
@@ -21,6 +21,10 @@ export default function Loading() {
   const { setUserData } = useContext(UserContext);
 
   const navigate = useNavigate();
+
+  if(!code) {
+    navigate('/');
+  }
 
   useEffect(async() => {
     try {
@@ -36,8 +40,28 @@ export default function Loading() {
   
   return (
     <AuthLayout background={eventInfo.backgroundImageUrl}>
-      <h1>loading</h1>
+      <Container>
+
+        <h1>Estamos preparando a sua melhor experiência</h1>
+        <AiFillGithub className='git' fontSize={250} />
+      </Container>
     </AuthLayout>
   );
 }
+
+const Container = styled.div`
+    height:100%;
+    .git {
+        margin-top:20px;
+        @keyframes go-back {
+        from {
+            transform: translateY(30px);
+        }
+        to {
+            transform: translateY(0px);
+        }
+        }
+        animation: go-back 1s infinite alternate;
+    }
+`;
 
