@@ -52,8 +52,11 @@ export default function Enroll() {
           <Input label="E-mail" type="text" fullWidth value={email} onChange={e => setEmail(e.target.value)} />
           <Input label="Senha" type="password" fullWidth value={password} onChange={e => setPassword(e.target.value)} />
           <Input label="Repita sua senha" type="password" fullWidth value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
-          <Button type="submit" color="primary" fullWidth disabled={loadingSignUp}>Inscrever</Button>
+          <Button type="submit" color="primary" fullWidth disabled={loadingSignUp}>Inscrever-se </Button>
         </form>
+        <a href={process.env.REACT_APP_API_BASE_URL + '/auth/github'}>
+          <Button color="primary" fullWidth>Inscrever-se com Github</Button>
+        </a>
       </Row>
       <Row>
         <Link to="/sign-in">Já está inscrito? Faça login</Link>
