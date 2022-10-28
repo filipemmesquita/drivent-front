@@ -25,30 +25,7 @@ export default function SignIn() {
   const { eventInfo } = useContext(EventInfoContext);
   const { setUserData } = useContext(UserContext);
 
-  const URL_PARAMS = new URLSearchParams(window.location.search);
-  const code = URL_PARAMS.get('code');
-
-  if(code) {
-    useEffect(async() => {
-      const oi = await instance.get('/auth/github/sign-in?code=' + code);
-      console.log(oi);
-    }, []);
-  }
-
   const navigate = useNavigate();
-  async function submit(event) {
-    event.preventDefault();
-
-    try {
-      const userData = await signIn(email, password);
-      setUserData(userData);
-      toast('Login realizado com sucesso!');
-      navigate('/dashboard');
-    } catch (err) {
-      toast('Não foi possível fazer o login!');
-    }
-  } 
-
   async function submit(event) {
     event.preventDefault();
 
