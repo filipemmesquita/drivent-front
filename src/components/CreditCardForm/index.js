@@ -4,12 +4,16 @@ import 'react-credit-cards/es/styles-compiled.css';
 import styled from 'styled-components';
 import * as cardUtils from '../../utils/cardUtils';
 import FormValidations from './FormValidations';
+import { toast } from 'react-toastify';
+
+import useSaveTicketReservation from '../../hooks/api/useSaveTicketReservation';
 
 import { useForm } from '../../hooks/useForm';
 import Button from '../Form/Button';
 import { ErrorMsg } from './ErrorMsg';
 
 export default function CreditCardForm(props) {
+  const { saveTicketReservationLoading, saveTicketReservation } = useSaveTicketReservation();
   const [card, setCard] = useState({
     cvc: '',
     expiry: '',
@@ -21,8 +25,23 @@ export default function CreditCardForm(props) {
   const { handleSubmit, handleChange, data, errors, setData, customHandleChange } = useForm({
     validations: FormValidations,
     onSubmit: async(data) => {
-      //this is a placeholder
-      console.log(data);
+      const totalPrice = Number(props.choiceTicket[0].price) + Number(props.choiceHosting[0].price);
+      const paymentData = { ...data, totalPrice };
+      const reserveData = {
+        ticketId: props.choiceTicket[0].id,
+        hostingId: props.choiceHosting[0].id,
+        totalPrice: totalPrice,
+      };
+
+      try {
+        console.log(data); //substitute this with payment transaction
+        await saveTicketReservation(reserveData);
+        toast('Ingresso comprado com Sucesso!');
+      } catch(err) {
+        toast('Não foi possível comprar seu ingresso!');
+      }
+      console.log(props.choiceTicket);
+      console.log(props.choiceHosting);
       await props.setPaymentConfirmed(true);
     },
     initialValues: {

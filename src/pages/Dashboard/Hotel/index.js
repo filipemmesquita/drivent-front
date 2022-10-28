@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { getListOfHotels, reservateHotelAcommodation, getReservationInfos } from '../../../services/hotelAPI';
-import { getPaidReservation } from '../../../services/reservationAPI';
+import { getPaidReservation } from '../../../services/ticketReservationApi';
 import { Container, HotelContainer, RoomsContainer, ReservateButton, Content } from './Styles';
 import { HiOutlineUser, HiUser } from 'react-icons/hi';
 import { renderHotels, renderHotelRooms, renderReservationInfos } from './HotelFunctions';
+import { toast } from 'react-toastify';
 
 export default function Hotel() {
   const [hotels, setHotels] = useState([]);
@@ -35,8 +36,12 @@ export default function Hotel() {
 
   useEffect(() => {
     async function fetchData() {
-      const response = await getPaidReservation(token);
-      setHotelChoice(response);
+      try {
+        const response = await getPaidReservation(token);
+        setHotelChoice(response);
+      } catch (err) {
+        toast('Não foi possível obter a reserva paga');
+      }
     }
     fetchData();
   }, []);

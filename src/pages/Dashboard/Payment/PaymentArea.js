@@ -14,7 +14,7 @@ export default function PaymentArea({ choiceTicket, choiceHosting }) {
       {paymentConfirmed ? (
         <PaymentConfirmed choiceTicket={choiceTicket} choiceHosting={choiceHosting} />
       ) : (
-        <CreditCardForm setPaymentConfirmed={setPaymentConfirmed} />
+        <CreditCardForm choiceTicket={choiceTicket} choiceHosting={choiceHosting} setPaymentConfirmed={setPaymentConfirmed} />
       )}
     </>
   );

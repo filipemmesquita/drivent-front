@@ -29,6 +29,16 @@ export async function getPaidReservation(token) {
     let { data } = await api.get('/reservation', config);
     return data;
   } catch (error) {
-    toast('Não foi possível obter a reserva paga');
+    console.log(error);
+    return null;
   }
+}
+
+export async function save(body, token) {
+  const response = await api.post('/reservation', body, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return response.data;
 }
