@@ -14,7 +14,7 @@ export default function Hotel() {
   const [hotelChoice, setHotelChoice] = useState({});
   const { token } = JSON.parse(localStorage.getItem('userData'));
 
-  console.log(hotelChoice);
+  console.log(isHotelSelected);
 
   useEffect(() => {
     async function fetchData() {
@@ -45,6 +45,10 @@ export default function Hotel() {
     await reservateHotelAcommodation(reservedAcommodation, token);
     const response = await getReservationInfos(token);
     setReservationInfos(response);
+  }
+
+  function changeroom() {
+    setReservationInfos({});
   }
 
   if (!hotelChoice) {
@@ -86,7 +90,10 @@ export default function Hotel() {
       <Container>
         <h1>Escolha de hotel e quarto</h1>
         {reservationInfos.name ? (
-          <>{renderReservationInfos(reservationInfos)}</>
+          <>
+            {renderReservationInfos(reservationInfos)}
+            <ReservateButton onClick={changeroom}>TROCAR DE QUARTO</ReservateButton>
+          </>
         ) : (
           <>
             <span className="choice">Primeiro, escolha seu hotel</span>
