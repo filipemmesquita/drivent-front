@@ -1,18 +1,15 @@
-export default function useGithubOAuth() {
+import api from '../services/api';
+
+export default async function useGithubOAuth() {
   const URL_PARAMS = new URLSearchParams(window.location.search);
-  const githubToken = URL_PARAMS.get('token');
-  const githubEmail = URL_PARAMS.get('email');
-  const githubUserId = URL_PARAMS.get('userId');
+  const code = URL_PARAMS.get('code');
+
   let userData = false;
   
-  if(githubToken) {
-    userData = {
-      token: githubToken,
-      user: {
-        userId: githubUserId,
-        email: githubEmail
-      }
-    };
+  if(code) {
+    const oi = await api.get('/auth/github/sign-in?code=' + code);
+    console.log('/auth/github/sign-in?code=' + code);
+    console.log(oi);
   }
 
   return userData;

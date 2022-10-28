@@ -13,24 +13,41 @@ import EventInfoContext from '../../contexts/EventInfoContext';
 import UserContext from '../../contexts/UserContext';
 
 import useSignIn from '../../hooks/api/useSignIn';
-import useGithubOAuth from '../../hooks/useGithubOAuth';
+import { useEffect } from 'react';
+import instance from '../../services/api';
 
 export default function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const { loadingSignIn, signIn } = useSignIn();
-  const githubUserData = useGithubOAuth();
-
+ 
   const { eventInfo } = useContext(EventInfoContext);
   const { setUserData } = useContext(UserContext);
 
-  const navigate = useNavigate();
+  const URL_PARAMS = new URLSearchParams(window.location.search);
+  const code = URL_PARAMS.get('code');
 
-  if(githubUserData) {
-    setUserData(githubUserData);
-    navigate('/dashboard');
+  if(code) {
+    useEffect(async() => {
+      const oi = await instance.get('/auth/github/sign-in?code=' + code);
+      console.log(oi);
+    }, []);
   }
+
+  const navigate = useNavigate();
+  async function submit(event) {
+    event.preventDefault();
+
+    try {
+      const userData = await signIn(email, password);
+      setUserData(userData);
+      toast('Login realizado com sucesso!');
+      navigate('/dashboard');
+    } catch (err) {
+      toast('Não foi possível fazer o login!');
+    }
+  } 
 
   async function submit(event) {
     event.preventDefault();
