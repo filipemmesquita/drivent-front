@@ -49,6 +49,13 @@ export default function Hotel() {
 
   function changeroom() {
     setReservationInfos({});
+    setIsHotelSelected(false);
+    async function fetchData() {
+      const response = await getListOfHotels(token);
+      const choices = response.map((hotel) => ({ ...hotel, choice: false }));
+      setHotels(choices);
+    }
+    fetchData();
   }
 
   if (!hotelChoice) {
