@@ -184,6 +184,7 @@ const Content = styled.div`
 const InfosReservationSection = styled(HotelSection)`
   background-color: #ffeed2;
   margin-top: 14px;
+  margin-bottom: 20px;
 `;
 
 export {

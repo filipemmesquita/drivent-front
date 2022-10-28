@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { getListOfHotels, reservateHotelAcommodation, getReservationInfos } from '../../../services/hotelAPI';
-import { getPaidReservation } from '../../../services/reservationAPI';
+import { getPaidReservation } from '../../../services/ticketReservationApi';
 import { Container, HotelContainer, RoomsContainer, ReservateButton, Content } from './Styles';
 import { HiOutlineUser, HiUser } from 'react-icons/hi';
 import { renderHotels, renderHotelRooms, renderReservationInfos } from './HotelFunctions';
+import { toast } from 'react-toastify';
 
 export default function Hotel() {
   const [hotels, setHotels] = useState([]);
@@ -33,8 +34,12 @@ export default function Hotel() {
 
   useEffect(() => {
     async function fetchData() {
-      const response = await getPaidReservation(token);
-      setHotelChoice(response);
+      try {
+        const response = await getPaidReservation(token);
+        setHotelChoice(response);
+      } catch (err) {
+        toast('Não foi possível obter a reserva paga');
+      }
     }
     fetchData();
   }, []);
@@ -43,6 +48,17 @@ export default function Hotel() {
     await reservateHotelAcommodation(reservedAcommodation, token);
     const response = await getReservationInfos(token);
     setReservationInfos(response);
+  }
+
+  function changeroom() {
+    setReservationInfos({});
+    setIsHotelSelected(false);
+    async function fetchData() {
+      const response = await getListOfHotels(token);
+      const choices = response.map((hotel) => ({ ...hotel, choice: false }));
+      setHotels(choices);
+    }
+    fetchData();
   }
 
   if (!hotelChoice) {
@@ -84,7 +100,10 @@ export default function Hotel() {
       <Container>
         <h1>Escolha de hotel e quarto</h1>
         {reservationInfos && reservationInfos.name ? (
-          <>{renderReservationInfos(reservationInfos)}</>
+          <>
+            {renderReservationInfos(reservationInfos)}
+            <ReservateButton onClick={changeroom}>TROCAR DE QUARTO</ReservateButton>
+          </>
         ) : (
           <>
             <span className="choice">Primeiro, escolha seu hotel</span>
