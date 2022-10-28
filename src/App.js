@@ -18,7 +18,6 @@ import Certificate from './pages/Dashboard/Certificate';
 
 import { EventInfoProvider } from './contexts/EventInfoContext';
 import { UserProvider } from './contexts/UserContext';
-
 import useToken from './hooks/useToken';
 
 export default function App() {
@@ -58,7 +57,6 @@ export default function App() {
 
 function ProtectedRouteGuard({ children }) {
   const token = useToken();
-
   if (!token) {
     return <Navigate to="/sign-in" />;
   }

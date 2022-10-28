@@ -13,17 +13,24 @@ import EventInfoContext from '../../contexts/EventInfoContext';
 import UserContext from '../../contexts/UserContext';
 
 import useSignIn from '../../hooks/api/useSignIn';
+import useGithubOAuth from '../../hooks/useGithubOAuth';
 
 export default function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const { loadingSignIn, signIn } = useSignIn();
+  const githubUserData = useGithubOAuth();
 
   const { eventInfo } = useContext(EventInfoContext);
   const { setUserData } = useContext(UserContext);
 
   const navigate = useNavigate();
+
+  if(githubUserData) {
+    setUserData(githubUserData);
+    navigate('/dashboard');
+  }
 
   async function submit(event) {
     event.preventDefault();
