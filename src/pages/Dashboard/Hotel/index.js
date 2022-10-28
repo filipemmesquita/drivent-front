@@ -14,8 +14,6 @@ export default function Hotel() {
   const [hotelChoice, setHotelChoice] = useState({});
   const { token } = JSON.parse(localStorage.getItem('userData'));
 
-  console.log(hotelChoice);
-
   useEffect(() => {
     async function fetchData() {
       const response = await getReservationInfos(token);
@@ -85,7 +83,7 @@ export default function Hotel() {
     <>
       <Container>
         <h1>Escolha de hotel e quarto</h1>
-        {reservationInfos.name ? (
+        {reservationInfos && reservationInfos.name ? (
           <>{renderReservationInfos(reservationInfos)}</>
         ) : (
           <>

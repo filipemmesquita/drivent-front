@@ -10,6 +10,7 @@ export async function getListOfHotels(token) {
       },
     };
     let { data } = await api.get('/hotels', config);
+
     return data;
   } catch (error) {
     toast('Não foi possível carregar a lista de hotéis.');
