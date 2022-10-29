@@ -13,18 +13,19 @@ import EventInfoContext from '../../contexts/EventInfoContext';
 import UserContext from '../../contexts/UserContext';
 
 import useSignIn from '../../hooks/api/useSignIn';
+import { useEffect } from 'react';
+import instance from '../../services/api';
 
 export default function SignIn() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   const { loadingSignIn, signIn } = useSignIn();
-
+ 
   const { eventInfo } = useContext(EventInfoContext);
   const { setUserData } = useContext(UserContext);
 
   const navigate = useNavigate();
-  
   async function submit(event) {
     event.preventDefault();
 
@@ -51,6 +52,9 @@ export default function SignIn() {
           <Input label="Senha" type="password" fullWidth value={password} onChange={e => setPassword(e.target.value)} />
           <Button type="submit" color="primary" fullWidth disabled={loadingSignIn}>Entrar</Button>
         </form>
+        <a href={process.env.REACT_APP_API_BASE_URL + '/auth/github'}>
+          <Button color="primary" fullWidth disabled={loadingSignIn}>Entrar com Github</Button>
+        </a>
       </Row>
       <Row>
         <Link to="/enroll">Não possui login? Inscreva-se</Link>

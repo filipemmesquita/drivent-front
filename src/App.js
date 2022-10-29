@@ -18,8 +18,8 @@ import Certificate from './pages/Dashboard/Certificate';
 
 import { EventInfoProvider } from './contexts/EventInfoContext';
 import { UserProvider } from './contexts/UserContext';
-
 import useToken from './hooks/useToken';
+import Loading from './pages/Loading';
 
 export default function App() {
   return (
@@ -32,6 +32,7 @@ export default function App() {
               <Route path="/" element={<Countdown />} />
               <Route path="/enroll" element={<Enroll />} />
               <Route path="/sign-in" element={<SignIn />} />
+              <Route path="/loading" element={<Loading />} />
 
               <Route
                 path="/dashboard"
@@ -58,7 +59,6 @@ export default function App() {
 
 function ProtectedRouteGuard({ children }) {
   const token = useToken();
-
   if (!token) {
     return <Navigate to="/sign-in" />;
   }
