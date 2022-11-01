@@ -37,7 +37,7 @@ export default function CreditCardForm(props) {
         console.log(data); //substitute this with payment transaction
         await saveTicketReservation(reserveData);
         toast('Ingresso comprado com Sucesso!');
-      } catch(err) {
+      } catch (err) {
         toast('Não foi possível comprar seu ingresso!');
       }
       console.log(props.choiceTicket);
