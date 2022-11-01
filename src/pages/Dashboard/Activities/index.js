@@ -25,11 +25,11 @@ export default function Activities() {
             <div>
               {trail.activities.map((activitie) => {
                 return (
-                  <Activitie>
+                  <Activitie duration={Math.floor(activitie.duration)}>
                     <div className="infos">
                       <h3>{activitie.title}</h3>
                       <span>
-                        {activitie.startsAt}:00 - {activitie.endsAt}:00
+                        {activitie.startsAt} - {activitie.endsAt}
                       </span>
                     </div>
                     <div className="vacancies">

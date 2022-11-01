@@ -22,7 +22,6 @@ const Trail = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-
   gap: 15px;
 
   h3 {
@@ -30,72 +29,84 @@ const Trail = styled.div`
     color: #7b7b7b;
   }
 
-  >div {
+  > div {
     border: 1px solid #d7d7d7;
     width: 290px;
     height: 390px;
     display: flex;
     flex-direction: column;
-    padding-top:10px;
+    padding: 10px;
     align-items: center;
-    gap:10px;
+    gap: 10px;
+    overflow-y: scroll;
+
     :nth-child(n + 2) {
       margin-right: -1px;
     }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    -ms-overflow-style: none;  
+    scrollbar-width: none;  
+
   }
 `;
 
 const Activitie = styled.div`
-    height: 80px;
-    width: 265px;
-    background: #F1F1F1;
-    border-radius: 5px;
-    display: flex;
-    padding:10px;
+  height: ${(props) => `${props.duration * 80}px`};
+  width: 265px;
+  background: #f1f1f1;
+  border-radius: 5px;
+  display: flex;
+  padding: 10px;
 
-  h3, span{
+  h3,
+  span {
     font-size: 12px;
-    color:#343434;
+    color: #343434;
     font-weight: 700;
+    width: 90%;
   }
 
-  div{
-    height: 60px;
+  div {
+    height: ${(props) => `${props.duration * 60}px`};
   }
 
-    .infos{
-      display: flex;
-      flex-direction: column;
-      gap:8px;
-      width:180px;
-      border-right: 2px solid #CFCFCF;
+  .infos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 180px;
+    border-right: 1px solid #cfcfcf;
 
-      span{
-        font-weight: 400;
-      }
+    span {
+      font-weight: 400;
+    }
+  }
+
+  .vacancies {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    width: 30%;
+
+    .icon {
+      font-size: 20px;
     }
 
-    .vacancies{
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size:11px;
-      width: 30%;
-
-      .icon{
-        font-size:20px;
-      }
-
-      .available{
-        color:#078632;
-        cursor:pointer;
-      }
-
-      .sold-off{
-        color:#CC6666;
-      }
+    .available {
+      color: #078632;
+      cursor: pointer;
     }
+
+    .sold-off {
+      color: #cc6666;
+    }
+  }
 `;
 
 export { Container, FilterSection, TrailsContainer, Trail, Activitie };
