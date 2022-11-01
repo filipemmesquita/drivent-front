@@ -25,23 +25,34 @@ export default function CreditCardForm(props) {
   const { handleSubmit, handleChange, data, errors, setData, customHandleChange } = useForm({
     validations: FormValidations,
     onSubmit: async(data) => {
-      const totalPrice = Number(props.choiceTicket[0].price) + Number(props.choiceHosting[0].price);
-      const paymentData = { ...data, totalPrice };
-      const reserveData = {
-        ticketId: props.choiceTicket[0].id,
-        hostingId: props.choiceHosting[0].id,
-        totalPrice: totalPrice,
-      };
+      let totalPrice;
+      let paymentData;
+      let reserveData;
+      if (props.choiceHosting[0]) {
+        totalPrice = Number(props.choiceTicket[0].price) + Number(props.choiceHosting[0].price);
+        paymentData = { ...data, totalPrice };
+        reserveData = {
+          ticketId: props.choiceTicket[0].id,
+          hostingId: props.choiceHosting[0].id,
+          totalPrice: totalPrice,
+        };
+      } else {
+        totalPrice = Number(props.choiceTicket[0].price);
+        paymentData = { ...data, totalPrice };
+        reserveData = {
+          ticketId: props.choiceTicket[0].id,
+          hostingId: 1,
+          totalPrice: totalPrice,
+        };
+      }
 
       try {
-        console.log(data); //substitute this with payment transaction
+        console.log(paymentData); //substitute this with payment transaction
         await saveTicketReservation(reserveData);
         toast('Ingresso comprado com Sucesso!');
-      } catch(err) {
+      } catch (err) {
         toast('Não foi possível comprar seu ingresso!');
       }
-      console.log(props.choiceTicket);
-      console.log(props.choiceHosting);
       await props.setPaymentConfirmed(true);
     },
     initialValues: {
