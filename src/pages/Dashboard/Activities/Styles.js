@@ -11,8 +11,23 @@ const Container = styled.div`
     font-weight: 400;
   }
 `;
+const FilterSection = styled.div`
+  display: flex;
+  gap: 20px;
+`;
 
-const FilterSection = styled.div``;
+const Button = styled.div`
+  width: 131px;
+  height: 37px;
+
+  background: #E0E0E0;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+
+  display: flex;
+  align-items:center;
+  justify-content:center;
+`;
 
 const TrailsContainer = styled.div`
   display: flex;
@@ -109,4 +124,4 @@ const Activitie = styled.div`
   }
 `;
 
-export { Container, FilterSection, TrailsContainer, Trail, Activitie };
+export { Container, TrailsContainer, Trail, Activitie };

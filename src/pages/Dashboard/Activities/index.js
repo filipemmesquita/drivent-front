@@ -1,8 +1,9 @@
-import { Container, FilterSection, TrailsContainer, Trail, Activitie } from './Styles';
+import { Container, TrailsContainer, Trail, Activitie } from './Styles';
 import { getActivities } from '../../../services/activities';
 import useToken from '../../../hooks/useToken';
 import { useEffect, useState } from 'react';
 import { IoCloseCircleOutline, IoEnterOutline } from 'react-icons/io5';
+import ActivitiesDays from './ActivitiesDays';
 
 export default function Activities() {
   const token = useToken();
@@ -58,7 +59,7 @@ export default function Activities() {
     <>
       <Container>
         <h2>Escolha de atividades</h2>
-        <FilterSection>Área para filtragem de atividades. Em construção.</FilterSection>
+        <ActivitiesDays />
         <TrailsContainer>{renderTrails()}</TrailsContainer>
       </Container>
     </>
