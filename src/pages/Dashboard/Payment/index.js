@@ -23,8 +23,8 @@ export default function Payment() {
   useEffect(() => {
     async function fetchData() {
       try {
-        await getEnrollment();
-        setUserRegistred(true);
+        const dataUser = await getEnrollment();
+        if(dataUser) setUserRegistred(true);
       } catch (err) {}
     }
     fetchData();
@@ -76,7 +76,9 @@ export default function Payment() {
       <Container>
         <h1>Ingresso e pagamento</h1>
         <WarnRegistration>
-          <span>Você precisa completar sua inscrição antes de prosseguir pra escolha de ingresso</span>
+          <div>
+            <span>Você precisa completar sua inscrição antes de prosseguir pra escolha de ingresso</span>
+          </div>
         </WarnRegistration>
       </Container>
     );
@@ -86,7 +88,9 @@ export default function Payment() {
       <Container>
         <h1>Ingresso e pagamento</h1>
         <WarnRegistration>
-          <span>Você já tem um ingresso reservado! Vá para escolha de hotel!</span>
+          <div>
+            <span>Você já tem um ingresso reservado! Vá para escolha de hotel!</span>
+          </div>
         </WarnRegistration>
       </Container>
     );
@@ -122,7 +126,7 @@ export default function Payment() {
 
 const Container = styled.div`
   font-family: 'Roboto', 'sans-serif';
-
+  height: 80%;
   h1 {
     font-size: 34px;
     margin-bottom: 38px;
@@ -141,11 +145,19 @@ const Container = styled.div`
 `;
 
 const WarnRegistration = styled.div`
-  margin: 0 auto;
+  height: 100%;
   display: flex;
-  justify-content: center;
   align-items: center;
-  text-align: center;
-  max-width: 400px;
-  height: calc(100vh - 300px);
+  justify-content: center;
+  div {
+    max-width:500px;
+    text-align: center;
+  }
+  span {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 23px;
+    color: #8e8e8e;
+  }
 `;
