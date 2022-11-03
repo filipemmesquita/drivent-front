@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import useToken from '../../../hooks/useToken';
 import { getActivitiesDays } from '../../../services/activities';
 
-export default function ActivitiesDays() {
+export default function ActivitiesDays({ setChosenDay }) {
   const token = useToken();
 
   const [days, setDays] = useState(false);
@@ -18,6 +18,12 @@ export default function ActivitiesDays() {
     fetchData();
   }, []);
 
+  function filterActivities(index, day) {
+    const dayFormat = day.split(', ')[1];
+    setClickId(index);
+    setChosenDay(dayFormat);
+  }
+
   if(!days) {
     return 'Carregando...';
   }
@@ -29,7 +35,7 @@ export default function ActivitiesDays() {
             {day}
           </Button>
           :
-          <Button color='#E0E0E0' onClick={() => setClickId(index)}>
+          <Button color='#E0E0E0' onClick={() => filterActivities(index, day)}>
             {day}
           </Button>;
       }
