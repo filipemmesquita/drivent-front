@@ -5,12 +5,41 @@ const Container = styled.div`
   display: flex;
   flex-direction: column;
   gap: 30px;
+  height: 80%;
+  h1 {
+    color: black;
+    font-size: 34px;
+    margin-bottom: 36px;
+  }
+
+  .choice {
+    color: #8e8e8e;
+    font-size: 23px;
+  }
 
   h2 {
     font-size: 34px;
     font-weight: 400;
   }
 `;
+
+const Content = styled.div`
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  div {
+    text-align: center;
+  }
+  span {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 23px;
+    color: #8e8e8e;
+  }
+`;
+
 const FilterSection = styled.div`
   display: flex;
   gap: 20px;
@@ -20,13 +49,13 @@ const Button = styled.div`
   width: 131px;
   height: 37px;
 
-  background: #E0E0E0;
+  background: #e0e0e0;
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.25);
   border-radius: 4px;
 
   display: flex;
-  align-items:center;
-  justify-content:center;
+  align-items: center;
+  justify-content: center;
 `;
 
 const TrailsContainer = styled.div`
@@ -63,9 +92,8 @@ const Trail = styled.div`
       display: none;
     }
 
-    -ms-overflow-style: none;  
-    scrollbar-width: none;  
-
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 `;
 
@@ -124,4 +152,4 @@ const Activitie = styled.div`
   }
 `;
 
-export { Container, TrailsContainer, Trail, Activitie };
+export { Container, Content, FilterSection, Button, TrailsContainer, Trail, Activitie };
