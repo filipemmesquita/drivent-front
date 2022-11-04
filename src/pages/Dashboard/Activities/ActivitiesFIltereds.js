@@ -7,14 +7,13 @@ import { IoCloseCircleOutline, IoEnterOutline } from 'react-icons/io5';
 export default function ActivitiesFiltereds({ chosenDay }) {
   const token = useToken();
   const [activities, setActivities] = useState([]);
-
   useEffect(() => {
     async function fetchData() {
-      const response = await getActivities(token);
+      const response = await getActivities({ token, chosenDay });
       setActivities(response);
     }
     fetchData();
-  }, []);
+  }, [chosenDay]);
 
   function renderTrails() {
     if (activities && activities.length > 0) {
