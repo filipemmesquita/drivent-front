@@ -100,7 +100,7 @@ const Trail = styled.div`
 const Activitie = styled.div`
   height: ${(props) => `${props.duration * 80}px`};
   width: 265px;
-  background: #f1f1f1;
+  background: ${(props) => (props.isSubscribed ? '#D0FFDB;' : '#f1f1f1')};
   border-radius: 5px;
   display: flex;
   padding: 10px;
@@ -138,12 +138,16 @@ const Activitie = styled.div`
     width: 30%;
 
     .icon {
-      font-size: 20px;
+      font-size: 24px;
+      margin-bottom:5px;
     }
 
-    .available {
-      color: #078632;
+    .icon.available{
       cursor: pointer;
+    }
+
+    .available, .subscribed{
+      color: #078632;
     }
 
     .sold-off {
