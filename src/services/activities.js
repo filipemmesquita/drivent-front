@@ -32,7 +32,7 @@ export async function getActivitiesDays(token) {
   }
 }
 
-export async function subscribeInActivity(activityId, token) {
+export async function subscribe(activityId, token) {
   try {
     const config = {
       headers: {
@@ -60,5 +60,20 @@ export async function fetchActivitieSubscriptionStatus(activityId, token) {
     return data;
   } catch (error) {
     toast('Error ao carregar o status da inscrição dessa atividade.');
+  }
+}
+
+export async function unsubscribe(activityId, token) {
+  try {
+    const config = {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    await api.delete(`/activities/${activityId}`, config);
+    toast('Sucesso ao desinscrever-se da atividade.');
+  } catch (error) {
+    toast('Erro ao desinscrever-se da atividade. Por favor, tente novamente.');
   }
 }

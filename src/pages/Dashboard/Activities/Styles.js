@@ -139,14 +139,16 @@ const Activitie = styled.div`
 
     .icon {
       font-size: 24px;
-      margin-bottom:5px;
+      margin-bottom: 5px;
     }
 
-    .icon.available{
+    .icon.available,
+    .icon.subscribed {
       cursor: pointer;
     }
 
-    .available, .subscribed{
+    .available,
+    .subscribed {
       color: #078632;
     }
 

@@ -4,7 +4,7 @@ import useToken from '../../../hooks/useToken';
 import { useEffect, useState } from 'react';
 import { IoCloseCircleOutline, IoEnterOutline } from 'react-icons/io5';
 import { HiOutlineCheckCircle } from 'react-icons/hi';
-import { subscribeInActivity } from '../../../services/activities';
+import { subscribe, unsubscribe } from '../../../services/activities';
 import { getActivitiesSubscriptionStatus } from '../../../utils/activitieUtils';
 
 export default function ActivitiesFiltereds({ chosenDay }) {
@@ -19,8 +19,15 @@ export default function ActivitiesFiltereds({ chosenDay }) {
     fetchData();
   }, [chosenDay]);
 
-  async function registerOnActivity(activitieId) {
-    await subscribeInActivity(activitieId, token);
+  async function registerOnActivity(activityId) {
+    await subscribe(activityId, token);
+    const trails = await getActivities({ token, chosenDay });
+    const newTrails = await getActivitiesSubscriptionStatus(trails, token);
+    setActivities(newTrails);
+  }
+
+  async function unsubscribeFromActivity(activityId) {
+    await unsubscribe(activityId, token);
     const trails = await getActivities({ token, chosenDay });
     const newTrails = await getActivitiesSubscriptionStatus(trails, token);
     setActivities(newTrails);
@@ -37,7 +44,7 @@ export default function ActivitiesFiltereds({ chosenDay }) {
     } else if (activitie.isSubscribed) {
       return (
         <>
-          <HiOutlineCheckCircle className="icon subscribed" />
+          <HiOutlineCheckCircle className="icon subscribed" onClick={() => unsubscribeFromActivity(activitie.id)} />
           <p className="available">Inscrito</p>
         </>
       );
