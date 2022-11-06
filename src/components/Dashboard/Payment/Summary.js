@@ -5,7 +5,7 @@ export default function Summary({ choiceTicket, choiceHosting, setPaymentArea })
   function paymentArea() {
     setPaymentArea(true);
   }
-
+  console.log(choiceTicket);
   if (choiceTicket.length > 0) {
     if (choiceTicket[0].modality === 'Online') {
       return (

@@ -1,9 +1,12 @@
+import { Container, Content } from './Styles';
+import ActivitiesDays from './ActivitiesDays';
+import ActivitiesFiltereds from './ActivitiesFIltereds';
 import { useEffect, useState } from 'react';
 import { getPaidReservation } from '../../../services/ticketReservationApi';
-import { Container, Content } from './Styles';
 import { toast } from 'react-toastify';
 
 export default function Activities() {
+  const [chosenDay, setChosenDay] = useState(false);
   const [paidOut, setPaidOut] = useState('');
   const { token } = JSON.parse(localStorage.getItem('userData'));
 
@@ -54,5 +57,13 @@ export default function Activities() {
     );
   }
 
-  return 'Atividades: Em breve!';
+  return (
+    <>
+      <Container>
+        <h2>Escolha de atividades</h2>
+        <ActivitiesDays setChosenDay={setChosenDay} />
+        {chosenDay ? <ActivitiesFiltereds chosenDay={chosenDay} /> : ''}
+      </Container>
+    </>
+  );
 }

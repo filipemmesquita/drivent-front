@@ -5,6 +5,7 @@ import { Container, HotelContainer, RoomsContainer, ReservateButton, Content } f
 import { HiOutlineUser, HiUser } from 'react-icons/hi';
 import { renderHotels, renderHotelRooms, renderReservationInfos } from './HotelFunctions';
 import { toast } from 'react-toastify';
+import useToken from '../../../hooks/useToken';
 
 export default function Hotel() {
   const [hotels, setHotels] = useState([]);
@@ -13,7 +14,7 @@ export default function Hotel() {
   const [reservedAcommodation, setReservedAcommodation] = useState(null);
   const [reservationInfos, setReservationInfos] = useState({});
   const [hotelChoice, setHotelChoice] = useState({});
-  const { token } = JSON.parse(localStorage.getItem('userData'));
+  const token = useToken();
 
   useEffect(() => {
     async function fetchData() {

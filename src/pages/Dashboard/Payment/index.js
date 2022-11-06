@@ -16,6 +16,7 @@ export default function Payment() {
   const [withHotel, setWithHotel] = useState(false);
   const [paymentArea, setPaymentArea] = useState(false);
   const { getEnrollment } = useEnrollment();
+
   const [userRegistred, setUserRegistred] = useState(false);
   const [alreadyPaid, setAlreadyPaid] = useState(false);
   const token = useToken();
@@ -25,7 +26,9 @@ export default function Payment() {
       try {
         const dataUser = await getEnrollment();
         if(dataUser) setUserRegistred(true);
-      } catch (err) {}
+      } catch (err) {
+        
+      }
     }
     fetchData();
   }, []);
